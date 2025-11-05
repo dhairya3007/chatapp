@@ -1,0 +1,145 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Chat App</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">SecureChat</div>
+            <nav>
+                <a href="#" onclick="showSection('login')" id="nav-login">Login</a>
+                <a href="#" onclick="showSection('register')" id="nav-register">Register</a>
+                <a href="#" onclick="showSection('chats')" id="nav-chats" class="hidden">Chats</a>
+                <a href="#" onclick="showSection('discover')" id="nav-discover" class="hidden">Discover</a>
+                <a href="#" onclick="showSection('profile')" id="nav-profile" class="hidden">Profile</a>
+                <a href="#" onclick="logout()" id="nav-logout" class="hidden">Logout</a>
+            </nav>
+        </header>
+        
+        <main>
+            <!-- Login Section -->
+            <div id="login-section" class="section">
+                <div class="content">
+                    <div class="card">
+                        <h2>Login</h2>
+                        <form id="login-form">
+                            <div class="form-group">
+                                <label>Username:</label>
+                                <input type="text" id="login-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password:</label>
+                                <input type="password" id="login-password" required>
+                            </div>
+                            <button type="submit" class="btn">Login</button>
+                        </form>
+                        <div id="login-message"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Register Section -->
+            <div id="register-section" class="section hidden">
+                <div class="content">
+                    <div class="card">
+                        <h2>Register</h2>
+                        <form id="register-form">
+                            <div class="form-group">
+                                <label>Username:</label>
+                                <input type="text" id="register-username" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email:</label>
+                                <input type="email" id="register-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Password:</label>
+                                <input type="password" id="register-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Selfie (required):</label>
+                                <input type="file" id="register-selfie" accept="image/*" required>
+                                <small>Take a clear selfie for verification</small>
+                            </div>
+                            <button type="submit" class="btn btn-success">Register</button>
+                        </form>
+                        <div id="register-message"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chats Section (Only this has sidebar + chat layout) -->
+            <div id="chats-section" class="section hidden">
+                <div class="chat-layout">
+                    <div class="sidebar">
+                        <div id="sidebar-content">
+                            <p>Please login to see your chats and contacts.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-content">
+                        <div class="card">
+                            <h2>Your Chats</h2>
+                            <div class="chat-container">
+                                <div class="chat-header">
+                                    <span id="chat-with-user">Select a chat to start messaging</span>
+                                    <span id="typing-indicator" class="hidden"></span>
+                                </div>
+                                <div class="chat-messages" id="chat-messages">
+                                    <div class="no-chat-selected">
+                                        Select a conversation from the sidebar to start chatting
+                                    </div>
+                                </div>
+                                <div class="chat-input hidden" id="chat-input">
+    <input type="text" id="message-input" placeholder="Type a message..." onkeypress="handleKeyPress(event)">
+    <button class="btn-send" onclick="sendMessage()">Send</button>
+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discover Section (Regular layout) -->
+            <div id="discover-section" class="section hidden">
+                <div class="content">
+                    <div class="card">
+                        <h2>Discover Users</h2>
+                        <div class="form-group">
+                            <input type="text" id="search-users" placeholder="Search users..." onkeyup="searchUsers(this.value)">
+                        </div>
+                        <div id="search-results"></div>
+                    </div>
+                    
+                    <div class="card">
+                        <h2>Your Followers</h2>
+                        <div id="followers-list"></div>
+                    </div>
+                    
+                    <div class="card">
+                        <h2>You're Following</h2>
+                        <div id="following-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section (Regular layout) -->
+            <div id="profile-section" class="section hidden">
+                <div class="content">
+                    <div class="card">
+                        <h2>Your Profile</h2>
+                        <div id="profile-info"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="{% static 'js/app.js' %}"></script>
+    <div id="overlay" class="overlay"></div>
+</body>
+</html>
